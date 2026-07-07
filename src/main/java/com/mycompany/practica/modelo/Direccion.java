@@ -58,8 +58,10 @@ public class Direccion {
 
     @Override
     public String toString() {
-        return "-----Dirección-----"+"\n" + "calle=" + calle + ", ciudad=" + ciudad + 
-                ", codigoPostal=" + codigoPostal + ", pais=" + pais.getNombre();
+        return  "Calle:" + calle +"\n"+ 
+                "Ciudad:" + ciudad +"\n"+  
+                "Código Postal:" + codigoPostal +"\n"+ 
+                "País:" + pais.getNombre();
     }
     
     

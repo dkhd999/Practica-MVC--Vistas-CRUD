@@ -4,6 +4,8 @@
  */
 package com.mycompany.practica.modelo;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author hp
@@ -25,8 +27,21 @@ public class Main {
         System.out.println(d.toString());
         
         
+        // ESTUDIANTE
         
-        
+        Estudiante e=new Estudiante();
+        e.setNombre(JOptionPane.showInputDialog("Ingrese sus Nombres"));
+        e.setApellidos(JOptionPane.showInputDialog("Ingrese sus Apellidos"));
+        e.setCedula(Integer.parseInt(JOptionPane.showInputDialog
+        ("Ingrese su # de Cédula")));
+        Direccion dir=new Direccion();
+        dir.setCalle(JOptionPane.showInputDialog("Ingrese su dirección"));
+        dir.setCiudad(JOptionPane.showInputDialog("Ingrese la Ciudad en la Reside"));
+        dir.setCodigoPostal(Integer.parseInt(JOptionPane.showInputDialog("Ingrese el código postal")));
+        dir.setPais(p);
+        e.setDireccion(dir);
+        JOptionPane.showMessageDialog(null, e.toString());
+        System.out.println(e.toString());
     }
     
 }

@@ -33,7 +33,10 @@ public class Estudiante extends Persona{
 
     @Override
     public String toString() {
-        return "Estudiante{" + "idEstudiante=" + idEstudiante + '}';
+        return "----Estudiante----"+"\n"+"Nombres:"+getNombre()+"\n"+
+                "Apellidos:"+getApellidos()+"\n"+
+                "Cédula:"+getCedula()+"\n"+
+                getDireccion();
     }
 
     @Override
