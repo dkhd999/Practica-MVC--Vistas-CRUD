@@ -43,7 +43,7 @@ public class Main {
                 JOptionPane.QUESTION_MESSAGE, 
                 null, 
                 nombrePaises, 
-                nombrePaises[0]); // El último valor es la opción seleccionada por defecto
+                nombrePaises[10]); // El último valor es la opción seleccionada por defecto
 
 //        
 //        //OBJETO O INSTANCIA DE DIRECCION
