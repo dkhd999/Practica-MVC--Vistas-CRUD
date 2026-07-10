@@ -58,25 +58,28 @@ public class PaisControlador {
 
     public ArrayList<String[]> obtenerPaises() {
         ArrayList<String[]> lregistros = new ArrayList<>();
+
         try {
             String sentenciaSQL = "select *from paises;";
             ejecutar = conectado.prepareCall(sentenciaSQL);
             ResultSet res = ejecutar.executeQuery();
-            String[] listaPaises = new String[3];
-            
+
             while (res.next()) {
+                String[] listaPaises = new String[3];
                 listaPaises[0] = res.getInt("id") + "";
                 listaPaises[1] = res.getString("nombre");
                 listaPaises[2] = res.getString("capital");
                 lregistros.add(listaPaises);
+
             }
-             ejecutar.close();
+
+            ejecutar.close();
             conectado.close();
             return lregistros;
         } catch (SQLException e) {
             System.out.println("------" + e);
         }
-            return lregistros;
+        return lregistros;
     }
 
 }

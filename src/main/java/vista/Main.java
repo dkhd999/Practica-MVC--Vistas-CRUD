@@ -21,15 +21,30 @@ public class Main {
         
         //OBJETO PAIS
         Pais p=new Pais();
-        p.setNombre(JOptionPane.showInputDialog
-        ("Ingrese el nombre del País"));
-        p.setCapital(JOptionPane.showInputDialog
-        ("Ingrese el nombre de la Capital"));
+//        p.setNombre(JOptionPane.showInputDialog
+//        ("Ingrese el nombre del País"));
+//        p.setCapital(JOptionPane.showInputDialog
+//        ("Ingrese el nombre de la Capital"));
+//        
+       PaisControlador pc=new PaisControlador();
+//        pc.insertarPais(p);
+        ArrayList<String[]>paises= pc.obtenerPaises();
+        Object[] nombrePaises=new Object[paises.size()];
         
-        PaisControlador pc=new PaisControlador();
-        pc.insertarPais(p);
-      
-       
+            for (int i = 0; i <paises.size(); i++) {
+                nombrePaises[i]=paises.get(i)[1];
+                System.out.println("-------"+paises.get(1)[2]);
+                          
+        }
+       JOptionPane.showInputDialog(
+                null, 
+                "Selecciona tu país de residencia:", 
+                "Lista Desplegable", 
+                JOptionPane.QUESTION_MESSAGE, 
+                null, 
+                nombrePaises, 
+                nombrePaises[0]); // El último valor es la opción seleccionada por defecto
+
 //        
 //        //OBJETO O INSTANCIA DE DIRECCION
 //        Direccion d=new Direccion();
