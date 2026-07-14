@@ -92,7 +92,7 @@ public class Main {
         //DOWNCASTING
         //Transformar o cambiar el tipo de Objeto
         //del Padre al Hijo conservando sus comportamientos
-        Direccion eMaria=(Direccion)maria;
+        Estudiante eMaria=(Estudiante)maria;
         eMaria.setIdEstudiante(100);
         System.out.println(eMaria.getIdEstudiante()+"\n"+eMaria.getNombre()+" "+eMaria.getApellidos()+eMaria.getCedula());
         
