@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package vista;
 
 import com.mycompany.practica.modelo.Pais;
@@ -45,6 +42,7 @@ public class PaisesVista extends javax.swing.JFrame {
         btnMostrar = new javax.swing.JButton();
         btnGenerarPDF = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
+        btnHabilitar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(204, 204, 204));
@@ -64,14 +62,19 @@ public class PaisesVista extends javax.swing.JFrame {
         lblValorId.setBackground(new java.awt.Color(153, 153, 153));
         lblValorId.setEnabled(false);
 
+        btnCrear.setBackground(new java.awt.Color(51, 0, 204));
         btnCrear.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnCrear.setForeground(new java.awt.Color(255, 255, 255));
         btnCrear.setText("Crear");
         btnCrear.addActionListener(this::btnCrearActionPerformed);
 
+        btnActualizar.setBackground(new java.awt.Color(0, 255, 51));
         btnActualizar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnActualizar.setForeground(new java.awt.Color(51, 51, 51));
         btnActualizar.setText("Actualizar");
         btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
+        btnEliminar.setBackground(new java.awt.Color(255, 102, 102));
         btnEliminar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
@@ -87,6 +90,10 @@ public class PaisesVista extends javax.swing.JFrame {
         btnSalir.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
+
+        btnHabilitar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnHabilitar.setText("Habilitar");
+        btnHabilitar.addActionListener(this::btnHabilitarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -116,20 +123,24 @@ public class PaisesVista extends javax.swing.JFrame {
                                 .addGap(156, 156, 156)
                                 .addComponent(txtCapital))))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                        .addGap(50, 50, 50)
-                        .addComponent(btnCrear)
-                        .addGap(46, 46, 46)
-                        .addComponent(btnActualizar)
                         .addGap(41, 41, 41)
+                        .addComponent(btnCrear)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnActualizar)
+                        .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 109, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(137, 137, 137))
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(btnEliminar)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
-                                .addComponent(btnMostrar)))))
-                .addGap(18, 18, 18)
+                                .addGap(12, 12, 12)
+                                .addComponent(btnMostrar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnHabilitar)))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addComponent(btnGenerarPDF)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -158,10 +169,11 @@ public class PaisesVista extends javax.swing.JFrame {
                     .addComponent(btnActualizar)
                     .addComponent(btnEliminar)
                     .addComponent(btnMostrar)
-                    .addComponent(btnGenerarPDF))
-                .addGap(26, 26, 26)
+                    .addComponent(btnGenerarPDF)
+                    .addComponent(btnHabilitar))
+                .addGap(27, 27, 27)
                 .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15))
+                .addGap(14, 14, 14))
         );
 
         pack();
@@ -193,62 +205,51 @@ public class PaisesVista extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCrearActionPerformed
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        try {
-            // 1. Pedimos el ID y validamos que no cancelen la ventana
-            String idStr = JOptionPane.showInputDialog(this, 
-                    "Ingrese el ID del país que desea modificar:", 
-                    "Buscar País a Actualizar", 
-                    JOptionPane.QUESTION_MESSAGE);
-            
-            if (idStr == null || idStr.trim().isEmpty()) {
-                return; // Si cancelan o dejan vacío, cortamos la operación aquí
-            }
-            
-            int idAct = Integer.parseInt(idStr.trim()); // Convertimos el texto a número
-            
-            // 2. Pedimos el NOMBRE ACTUAL para verificar
-            String nombreActual = JOptionPane.showInputDialog(this, 
-                    "Ingrese el NOMBRE ACTUAL del país (para verificar coincidencia):", 
-                    "Verificación de Seguridad", 
-                    JOptionPane.QUESTION_MESSAGE);
-            
-            if (nombreActual == null || nombreActual.trim().isEmpty()) {
-                return; 
-            }
+       // 1. Pedimos el NOMBRE ACTUAL del país
+        String nombreActual = JOptionPane.showInputDialog(this, 
+                "Ingrese el NOMBRE ACTUAL del país que desea modificar:", 
+                "Buscar País", 
+                JOptionPane.QUESTION_MESSAGE);
+        
+        if (nombreActual == null || nombreActual.isEmpty()) {
+            return; // Si cancela o deja vacío, detiene la operación
+        }
+        
+        // 2. Pedimos la CAPITAL ACTUAL del país para asegurar la coincidencia
+        String capitalActual = JOptionPane.showInputDialog(this, 
+                "Ingrese la CAPITAL ACTUAL de '" + nombreActual + "' para verificar:", 
+                "Verificación de Seguridad", 
+                JOptionPane.QUESTION_MESSAGE);
+        
+        if (capitalActual == null || capitalActual.isEmpty()) {
+            return; 
+        }
 
-            // 3. Tomamos los NUEVOS DATOS de los cuadros de texto del formulario
-            String nuevoNombre = txtNombre.getText().trim();
-            String nuevaCapital = txtCapital.getText().trim();
-            
-            // 4. VALIDACIÓN: Evitamos que actualicen con textos en blanco
-            if (nuevoNombre.isEmpty() || nuevaCapital.isEmpty()) {
-                JOptionPane.showMessageDialog(this, 
-                        "Por favor, escriba el NUEVO Nombre y la NUEVA Capital en los cuadros de texto antes de presionar Actualizar.", 
-                        "Campos Vacíos en el Formulario", 
-                        JOptionPane.WARNING_MESSAGE);
-            } else {
-                // 5. Enviamos todo al controlador para que actualice en MySQL
-                controlador.PaisControlador pc = new controlador.PaisControlador();
-                pc.actualizarPais(idAct, nombreActual.trim(), nuevoNombre, nuevaCapital);
-                
-                // Opcional: Limpiamos los cuadros de texto después de actualizar
-                txtNombre.setText("");
-                txtCapital.setText("");
-            }
-            
-        } catch (NumberFormatException e) {
-            // Si el usuario escribe letras en lugar de un número para el ID, capturamos el error
+        // 3. Obtenemos los NUEVOS DATOS que el usuario escribió en las cajas de texto del formulario
+        String nuevoNombre = txtNombre.getText();
+        String nuevaCapital = txtCapital.getText();
+        
+        // 4. Validación básica del formulario 
+        if (nuevoNombre == null || nuevoNombre.isEmpty() || nuevaCapital == null || nuevaCapital.isEmpty()) {
             JOptionPane.showMessageDialog(this, 
-                    "El ID debe ser un número entero válido (ejemplo: 1, 2, 3...).", 
-                    "Error de Formato", 
-                    JOptionPane.ERROR_MESSAGE);
+                    "Por favor, escriba el NUEVO Nombre y la NUEVA Capital en los cuadros de texto del formulario antes de actualizar.", 
+                    "Campos Vacíos", 
+                    JOptionPane.WARNING_MESSAGE);
+        } else {
+            // 5. Llamamos al controlador enviando únicamente Strings
+            controlador.PaisControlador pc = new controlador.PaisControlador();
+            pc.actualizarPais(nombreActual, capitalActual, nuevoNombre, nuevaCapital);
+            
+            // Limpiamos las cajas de texto
+            txtNombre.setText("");
+            txtCapital.setText("");
         }
     }//GEN-LAST:event_btnActualizarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         // 1. Pedimos el NOMBRE del país
         String nombreEli = JOptionPane.showInputDialog(this, 
-                "Ingrese el NOMBRE del país que desea ELIMINAR (Inhabilitar):", 
+                "Ingrese el NOMBRE del país que desea ELIMINAR:", 
                 "Inhabilitar País", 
                 JOptionPane.QUESTION_MESSAGE);
         
@@ -310,6 +311,17 @@ public class PaisesVista extends javax.swing.JFrame {
         }        
     }//GEN-LAST:event_btnSalirActionPerformed
 
+    private void btnHabilitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHabilitarActionPerformed
+        String nombreHab = JOptionPane.showInputDialog(this, "Ingrese el NOMBRE del país que desea reactivar:");
+        if (nombreHab == null || nombreHab.isEmpty()) return;
+        
+        String capitalHab = JOptionPane.showInputDialog(this, "Ingrese la CAPITAL para confirmar:");
+        if (capitalHab == null || capitalHab.isEmpty()) return;
+        
+        controlador.PaisControlador pc = new controlador.PaisControlador();
+        pc.habilitarPais(nombreHab, capitalHab);
+    }//GEN-LAST:event_btnHabilitarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -340,6 +352,7 @@ public class PaisesVista extends javax.swing.JFrame {
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnGenerarPDF;
+    private javax.swing.JButton btnHabilitar;
     private javax.swing.JButton btnMostrar;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel lblCapital;

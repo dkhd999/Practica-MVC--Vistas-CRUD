@@ -76,31 +76,56 @@ public class PaisControlador {
     }
 
     // - ACTUALIZAR 
-    public void actualizarPais(int id, String nombreActual, String nuevoNombre, String nuevaCapital) {
+    public void actualizarPais(String nombreActual, String capitalActual, String nuevoNombre, String nuevaCapital) {
+        
+        if (nombreActual == null || nombreActual.isEmpty() || 
+            capitalActual == null || capitalActual.isEmpty() || 
+            nuevoNombre == null || nuevoNombre.isEmpty() || 
+            nuevaCapital == null || nuevaCapital.isEmpty()) {
+            
+            JOptionPane.showMessageDialog(null, 
+                    "Todos los campos son obligatorios para poder actualizar el país.", 
+                    "Error de Validación", 
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         try {
             ConexionBDD conectar = new ConexionBDD();
             Connection conectado = (Connection) conectar.conectar();
             
-            // Buscamos coincidencia exacta de ID y NOMBRE actual en el WHERE para mayor seguridad
-            String sentenciaSQL = "UPDATE paises SET nombre = ?, capital = ? WHERE idPaises = ? AND nombre = ?;";
+            // Escudo de seguridad para evitar caídas del sistema
+            if (conectado == null) {
+                JOptionPane.showMessageDialog(null, 
+                        "No se pudo conectar a la base de datos MySQL.", 
+                        "Error de Conexión", 
+                        JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            // Buscamos por Nombre y Capital actuales, actualizamos con los nuevos valores y lo activamos automáticamente
+            String sentenciaSQL = "UPDATE paises SET nombre = ?, capital = ?, estado = 'Activo' WHERE nombre = ? AND capital = ?;";
             PreparedStatement ejecutar = conectado.prepareStatement(sentenciaSQL);
             
             ejecutar.setString(1, nuevoNombre);
             ejecutar.setString(2, nuevaCapital);
-            ejecutar.setInt(3, id);
-            ejecutar.setString(4, nombreActual);
+            ejecutar.setString(3, nombreActual);
+            ejecutar.setString(4, capitalActual);
             
             int res = ejecutar.executeUpdate();
             if (res > 0) {
-                JOptionPane.showMessageDialog(null, "¡País actualizado con éxito!");
+                JOptionPane.showMessageDialog(null, "¡País actualizado y habilitado con éxito!");
             } else {
-                JOptionPane.showMessageDialog(null, "No se encontró coincidencia para el ID: " + id + " con el nombre: " + nombreActual);
+                JOptionPane.showMessageDialog(null, 
+                        "No se encontró coincidencia para el país '" + nombreActual + "' con la capital '" + capitalActual + "'.\nVerifique los datos ingresados.", 
+                        "Sin Coincidencia", 
+                        JOptionPane.WARNING_MESSAGE);
             }
             
             ejecutar.close();
             conectado.close();
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Error al actualizar.");
+            JOptionPane.showMessageDialog(null, "Error al actualizar: " + e.getMessage());
         }
     }
 
@@ -125,7 +150,7 @@ public class PaisControlador {
                         "No se pudo conectar a la base de datos MySQL.\nVerifique que su servidor MySQL esté encendido y las credenciales sean correctas.", 
                         "Error de Conexión Crítico", 
                         JOptionPane.ERROR_MESSAGE);
-                return; // Cortamos el método aquí para que no colapse
+                return; // el método aquí para que no colapse
             }
             
             // Buscamos coincidencia exacta y nos aseguramos de que el país esté Activo
@@ -153,6 +178,44 @@ public class PaisControlador {
             conectado.close();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Error SQL al inhabilitar el país: " + e.getMessage());
+        }
+    }
+    public void habilitarPais(String nombre, String capital) {
+        if (nombre == null || nombre.isEmpty() || capital == null || capital.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "El nombre y la capital no pueden estar vacíos.");
+            return;
+        }
+
+        try {
+            ConexionBDD conectar = new ConexionBDD();
+            Connection conectado = (Connection) conectar.conectar();
+            
+            if (conectado == null) {
+                JOptionPane.showMessageDialog(null, "Error de conexión a la base de datos.");
+                return;
+            }
+            
+            // Cambiamos el estado a 'Activo' donde coincida el nombre, la capital y esté 'Inactivo'
+            String sentenciaSQL = "UPDATE paises SET estado = 'Activo' WHERE nombre = ? AND capital = ? AND estado = 'Inactivo';";
+            PreparedStatement ejecutar = conectado.prepareStatement(sentenciaSQL);
+            
+            ejecutar.setString(1, nombre);
+            ejecutar.setString(2, capital);
+            
+            int res = ejecutar.executeUpdate();
+            if (res > 0) {
+                JOptionPane.showMessageDialog(null, "¡El país '" + nombre + "' ha sido reactivado con éxito!");
+            } else {
+                JOptionPane.showMessageDialog(null, 
+                        "No se encontró ningún país inactivo con esos datos o ya se encuentra activo.", 
+                        "No se pudo habilitar", 
+                        JOptionPane.WARNING_MESSAGE);
+            }
+            
+            ejecutar.close();
+            conectado.close();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al habilitar: " + e.getMessage());
         }
     }
 }

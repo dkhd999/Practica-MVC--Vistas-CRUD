@@ -25,7 +25,7 @@ public class Main {
             );
 
             switch (seleccion) {
-                case 0: // C - CREAR
+                case 0: //  - CREAR
                     String nombre = JOptionPane.showInputDialog("Ingrese el nombre del País:");
                     String capital = JOptionPane.showInputDialog("Ingrese la Capital:");
                     
@@ -42,25 +42,28 @@ public class Main {
                     }
                     break;
 
-                case 1: // R - LEER
+                case 1: //  - LEER
                     pc.mostrarPaises();
                     break;
 
-                case 2: // U - ACTUALIZAR
-                    int idAct = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el ID del país a modificar:"));
-                    String nombreActual = JOptionPane.showInputDialog("Ingrese el NOMBRE ACTUAL del país (para verificar):");
-                    String nuevoNombre = JOptionPane.showInputDialog("Ingrese el NUEVO nombre del país:");
-                    String nuevaCapital = JOptionPane.showInputDialog("Ingrese la NUEVA capital:");
+                case 2: //  - ACTUALIZAR (Corregido: Sin IDs ni enteros)
+                    String nombreAct = JOptionPane.showInputDialog("Ingrese el NOMBRE ACTUAL del país a modificar:");
+                    if (nombreAct == null || nombreAct.isEmpty()) break;
                     
-                    if (nombreActual != null && nuevoNombre != null && nuevaCapital != null 
-                            && !nombreActual.isEmpty() && !nuevoNombre.isEmpty() && !nuevaCapital.isEmpty()) {
-                        pc.actualizarPais(idAct, nombreActual, nuevoNombre, nuevaCapital);
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error: No puede dejar los campos de texto vacíos al actualizar.", "Datos inválidos", JOptionPane.WARNING_MESSAGE);
-                    }
+                    String capitalAct = JOptionPane.showInputDialog("Ingrese la CAPITAL ACTUAL del país:");
+                    if (capitalAct == null || capitalAct.isEmpty()) break;
+                    
+                    String nuevoNom = JOptionPane.showInputDialog("Ingrese el NUEVO nombre del país:");
+                    if (nuevoNom == null || nuevoNom.isEmpty()) break;
+                    
+                    String nuevaCap = JOptionPane.showInputDialog("Ingrese la NUEVA capital:");
+                    if (nuevaCap == null || nuevaCap.isEmpty()) break;
+                    
+                   
+                    pc.actualizarPais(nombreAct, capitalAct, nuevoNom, nuevaCap);
                     break;
 
-                case 3: // D - INHABILITAR 
+                case 3: // - INHABILITAR
                     String nombreEli = JOptionPane.showInputDialog("Ingrese el NOMBRE del país que desea INHABILITAR:");
                     if (nombreEli == null || nombreEli.isEmpty()) {
                         break;
@@ -76,7 +79,6 @@ public class Main {
                             "Confirmar Inhabilitación", JOptionPane.YES_NO_OPTION);
                     
                     if (confirmar == JOptionPane.YES_OPTION) {
-                        
                         pc.eliminarPais(nombreEli, capitalEli);
                     }
                     break;
